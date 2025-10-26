@@ -1,0 +1,47 @@
+# Example Improved Load Test Configuration
+# This configuration better matches production traffic patterns
+
+test_name: "staging_checkout_load_test_realistic"
+environment: "staging"
+baseline_rps: 4250  # 50% of prod baseline (scaled for staging capacity)
+max_rps: 9100       # 50% of prod peak (maintains same spike ratio)
+duration_minutes: 10
+ramp_up_seconds: 45  # Matches production spike pattern
+
+# Spike configuration - simulates sudden traffic increases
+spike_config:
+  enabled: true
+  multiplier: 2.14  # Matches production spike ratio (18200/8500)
+  duration_seconds: 90  # Matches production spike duration
+  trigger_at_minute: 3  # Spike happens 3 minutes into test
+
+# Traffic distribution - matches production patterns
+endpoint_distribution:
+  "/api/checkout": 35  # Matches prod
+  "/api/search": 25    # Matches prod
+  "/api/product": 20   # Matches prod
+  "/api/cart": 12      # Matches prod
+  "/api/user": 8       # Matches prod
+
+# Virtual user configuration
+virtual_users:
+  count: 500  # Scaled for staging
+  ramp_up_pattern: "instant"  # Simulates sudden campaign traffic
+
+# Think time between requests (milliseconds)
+think_time:
+  min: 100
+  max: 500
+  distribution: "exponential"  # Some users act immediately, others browse
+
+notes: |
+  This configuration simulates production spike patterns at 50% scale.
+  The spike ratio (2.14x) matches production Black Friday behavior.
+  Traffic distribution matches production endpoint usage.
+  Sudden ramp-up simulates email campaign traffic spikes.
+  
+  Key improvements over steady-state testing:
+  1. Includes realistic traffic spikes
+  2. Maintains production spike ratio
+  3. Matches endpoint distribution
+  4. Simulates sudden load increases

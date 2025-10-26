@@ -1,0 +1,32 @@
+# Example Load Test Configuration
+# This shows a POOR configuration that doesn't match production patterns
+
+test_name: "staging_checkout_load_test"
+environment: "staging"
+max_rps: 15000
+duration_minutes: 10
+ramp_up_seconds: 300  # 5 minute gradual ramp
+
+# Spike configuration
+spike_config:
+  enabled: false  # ⚠️ Production has spikes, test doesn't simulate them
+  multiplier: 1.0
+  duration_seconds: 0
+
+# Traffic distribution across endpoints
+endpoint_distribution:
+  "/api/checkout": 40  # Different from prod (35%)
+  "/api/search": 30    # Different from prod (25%)
+  "/api/product": 15   # Different from prod (20%)
+  "/api/cart": 10      # Different from prod (12%)
+  "/api/user": 5       # Different from prod (8%)
+
+# Virtual user configuration
+virtual_users:
+  count: 1000
+  ramp_up_pattern: "linear"  # ⚠️ Production spikes suddenly, not linearly
+
+notes: |
+  This configuration runs steady-state load testing.
+  It does NOT simulate production spike patterns.
+  Results may not reflect production behavior during high-traffic events.

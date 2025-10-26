@@ -1,0 +1,11 @@
+# Python dependencies for Environment Realism Toolkit
+
+# For traffic_gap_detector.py
+PyYAML>=6.0
+
+# For realistic payment gateway mock
+Flask>=2.3.0
+
+# Optional: for enhanced output formatting
+colorama>=0.4.6
+tabulate>=0.9.0

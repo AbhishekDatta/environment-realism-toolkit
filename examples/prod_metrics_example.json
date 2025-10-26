@@ -1,0 +1,30 @@
+{
+  "environment": "production",
+  "measurement_period": "2024-11-15 to 2024-11-22",
+  "baseline_rps": 8500,
+  "peak_rps": 18200,
+  "peak_duration_minutes": 90,
+  "ramp_up_seconds": 45,
+  "endpoint_distribution": {
+    "/api/checkout": 35,
+    "/api/search": 25,
+    "/api/product": 20,
+    "/api/cart": 12,
+    "/api/user": 8
+  },
+  "traffic_pattern": "Baseline steady with sudden spikes during marketing campaigns",
+  "typical_spike_triggers": [
+    "Email campaign sends (0-60 seconds)",
+    "Flash sale announcements",
+    "Social media posts"
+  ],
+  "historical_incidents": [
+    {
+      "date": "2024-11-22",
+      "time": "21:45 UTC",
+      "peak_rps": 18200,
+      "duration_minutes": 90,
+      "trigger": "Black Friday email campaign"
+    }
+  ]
+}
